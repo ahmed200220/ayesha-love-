@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff0f5" />
+  <title>إلى عائشة، بكل الحب</title>
+  <link rel="icon" type="image/svg+xml" href="assets/heart-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="بكل الحب">
+      <span class="brand-mark">♥</span>
+      <span>بكل الحب <small>لشخص واحد فقط</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="progress-label" id="progressLabel">البداية · 1 / 7</span>
+      <button class="icon-button" id="musicToggle" aria-label="تشغيل الموسيقى" title="الموسيقى">♫</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="screen active" id="welcome" data-step="1">
+      <div class="eyebrow"><span></span> رسالة صغيرة من قلبي</div>
+      <figure class="romantic-photo hero-photo"><img src="assets/couple-heart.jpg" alt="رسمة رومانسية لزوجين داخل قلب مضيء"><figcaption>حكاية حب صغيرة ♥</figcaption></figure>
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="big-heart">♥</div><span class="spark s1">✦</span><span class="spark s2">✧</span>
+        <span class="mini-heart h1">♥</span><span class="mini-heart h2">♥</span>
+      </div>
+      <p class="soft-kicker">إلى عائشة الجميلة</p>
+      <h1>حضّرتلك <em>شي صغير</em><br>بس من قلبي كبير.</h1>
+      <p class="lead">كم خطوة بسيطة، وفي آخرها مفاجأة إلك وحدك… جاهزة؟</p>
+      <button class="primary-button" data-next="question">يلا نبدأ <span>←</span></button>
+      <p class="tiny-note">صُنعت بحب، خصيصاً إلك ♡</p>
+    </section>
+
+    <section class="screen" id="question" data-step="2">
+      <div class="eyebrow"><span></span> سؤال مهم جداً</div>
+      <div class="question-heart">♥</div>
+      <p class="soft-kicker">بصراحة يا عائشة…</p>
+      <h2>بتحبّيني؟</h2>
+      <p class="lead">فكّري منيح قبل ما تجاوبي… 🥺</p>
+      <div class="answer-area">
+        <button class="primary-button yes-button" id="yesButton">أكيد بحبك ♥</button>
+        <button class="no-button" id="noButton">لا 🙈</button>
+      </div>
+      <p class="hint" id="noHint">جرّبي اضغطي «لا» إذا بتقدري 😜</p>
+    </section>
+
+    <section class="screen" id="quiz" data-step="3">
+      <div class="eyebrow"><span></span> اختبار صغير للحب</div>
+      <p class="soft-kicker">خلينا نشوف قديش بتعرفيني</p>
+      <h2>جاوبي من قلبك 💗</h2>
+      <div class="quiz-card">
+        <div class="quiz-count" id="quizCount">السؤال 1 من 3</div>
+        <h3 id="quizQuestion">شو أكتر شي بحبه فيكي؟</h3>
+        <div class="answers" id="quizAnswers"></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+        <button class="primary-button quiz-next" id="quizNext" disabled>السؤال التالي <span>←</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="gifts" data-step="4">
+      <div class="eyebrow"><span></span> اختاري مفاجأتك</div>
+      <p class="soft-kicker">كل صندوق مخبّي إلك كلمة حلوة</p>
+      <h2>أي هدية نفتح؟</h2>
+      <img class="section-art gift-art" src="assets/teddy-flowers.jpg" alt="دبدوب وورود وهدايا رومانسية">
+      <div class="gift-grid">
+        <button class="gift-box" data-gift="0"><span class="gift-emoji">🎀</span><b>هدية الدلال</b><small>افتحيني</small></button>
+        <button class="gift-box" data-gift="1"><span class="gift-emoji">🧸</span><b>هدية الحضن</b><small>افتحيني</small></button>
+        <button class="gift-box" data-gift="2"><span class="gift-emoji">💎</span><b>هدية مميزة</b><small>افتحيني</small></button>
+      </div>
+      <div class="gift-reveal" id="giftReveal" aria-live="polite">اختاري صندوقاً لتكتشفي المفاجأة ✨</div>
+      <button class="primary-button next-section" data-next="scratch">عندي مفاجأة ثانية <span>←</span></button>
+    </section>
+
+    <section class="screen" id="scratch" data-step="5">
+      <div class="eyebrow"><span></span> بطاقة مخبّاية</div>
+      <p class="soft-kicker">مرّري إصبعك أو الماوس على البطاقة</p>
+      <h2>اكشفي المفاجأة 🎁</h2>
+      <div class="scratch-wrap">
+        <div class="scratch-message">
+          <span class="message-heart">♥</span>
+          <strong>عائشة، وجودك بحياتي<br>أحلى هدية.</strong>
+          <small>وكل يوم معك إله طعم أحلى.</small>
+        </div>
+        <canvas id="scratchCanvas" aria-label="بطاقة اكشفي المفاجأة"></canvas>
+      </div>
+      <p class="hint" id="scratchHint">اكشفي البطاقة بإصبعك أو بالماوس 💗</p>
+      <button class="primary-button next-section" data-next="letter">افتحي رسالتك <span>←</span></button>
+    </section>
+
+    <section class="screen" id="letter" data-step="6">
+      <div class="eyebrow"><span></span> منّي إلك</div>
+      <div class="envelope">💌</div>
+      <p class="soft-kicker">رسالة سرّية</p>
+      <h2>كلمتين من قلبي</h2>
+      <div class="letter-card">
+        <p>يا عائشة،</p>
+        <p>يمكن هالموقع بسيط، بس كل تفصيلة فيه معمولة وأنا عم فكّر فيكي. بتمنى ضحكتك ما تفارق وجهك، وتضلي دايماً مبسوطة ومطمئنة.</p>
+        <p>وجودك لحاله بيخلّي الأيام ألطف. وإذا في شي بدي إياكي تعرفيه، فهو إنك غالية عندي أكتر مما بتتخيّلي.</p>
+        <p class="signature">إلك، بكل الحب ♥</p>
+      </div>
+      <button class="primary-button" data-next="forever">آخر مفاجأة <span>←</span></button>
+    </section>
+
+    <section class="screen" id="forever" data-step="7">
+      <img class="section-art forever-art" src="assets/forever-rose.jpg" alt="وردة وردية داخل كرة زجاجية رومانسية">
+      <div class="final-glow">♥</div>
+      <div class="eyebrow"><span></span> وعد صغير</div>
+      <p class="soft-kicker">إلى عائشة</p>
+      <h2>بوعدك…</h2>
+      <p class="final-promise">ضلّ حاول خلّي أيامك أحلى،<br>وأكون سبب بابتسامتك،<br>وأذكّرك دايماً قديش إنتِ مميزة. </p>
+      <div class="forever-stamp">إنتِ حكاية حلوة<br><b>ما بدي إلها نهاية</b> ♡</div>
+      <p class="final-sign">بحبك يا عائشة ♥</p>
+      <button class="secondary-button" id="restartButton">نرجع نعيش المفاجأة من الأول ↻</button>
+    </section>
+  </main>
+
+  <footer class="footer">صُنعت بكل الحب <span>♥</span></footer>
+  <audio id="bgMusic" src="assets/music.mp3" loop preload="none"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
